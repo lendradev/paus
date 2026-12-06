@@ -8,4 +8,3 @@ repository.workspace = true
 description = "Agent orchestration for Paus: sessions, worktrees, and CLI agent processes."
 
 [dependencies]
-paus-core.workspace = true

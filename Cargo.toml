@@ -14,8 +14,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/lendradev/paus"
 
 [workspace.dependencies]
-paus-core = { path = "crates/paus-core" }
-paus-agent = { path = "crates/paus-agent" }
+# Inter-crate dependencies are declared here as the crates start using them.
 
 [profile.release]
 # Editor binaries stay small and start fast: optimise for size, keep debug info out.

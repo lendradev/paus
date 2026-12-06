@@ -5,8 +5,8 @@ use crate::Document;
 /// What a workspace pane is displaying.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum WorkspaceItem {
-    Document(crate::Document),
-    AgentSession(crate::AgentSessionId),
+    Document(Document),
+    AgentSession(AgentSessionId),
 }
 
 /// Identifier for an agent session within the workspace.

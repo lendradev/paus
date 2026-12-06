@@ -7,6 +7,8 @@
 
 pub mod workspace;
 
+pub use workspace::{AgentSessionId, Workspace, WorkspaceItem};
+
 /// A document open in the editor.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Document {

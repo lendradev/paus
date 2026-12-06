@@ -12,5 +12,3 @@ name = "paus"
 path = "src/main.rs"
 
 [dependencies]
-paus-core.workspace = true
-paus-agent.workspace = true
