@@ -69,16 +69,16 @@ crates/
 
 ## Building
 
-Rust builds run on a builder server rather than on the host, to keep the machine
-responsive. See the build policy in `CLAUDE.md` (section 6b) for the full
-procedure.
+The toolchain is pinned by `rust-toolchain.toml`.
 
 ```bash
 cargo build --release
 cargo test --workspace
 ```
 
-The toolchain is pinned by `rust-toolchain.toml`.
+On a shared or resource-constrained machine, run the build inside a container
+with explicit CPU, memory, and PID limits so it never takes over the machine.
+The CI workflow does the same on every push.
 
 ## Documentation
 
@@ -94,8 +94,8 @@ decisions that affect this repository are summarized here:
 
 ## Contributing
 
-Issues and pull requests are welcome. Build and test through the builder server
-as described above, and keep changes scoped to the crate that owns the behaviour.
+Issues and pull requests are welcome. Build and test as described above, and
+keep changes scoped to the crate that owns the behaviour.
 
 ## License
 

@@ -16,11 +16,10 @@ cargo test --workspace
 
 The toolchain version is pinned in `rust-toolchain.toml`.
 
-**Builds run on a builder server.** Compiling Rust is heavy enough to make a
-developer machine unpleasant, so the project builds remotely by default. If you
-are working on this repository locally, use a remote builder or limit the host
-build (container with `--cpus 1`). The procedure is documented in `CLAUDE.md`,
-section 6b.
+**Build inside a container.** Compiling Rust is heavy enough to make a
+developer machine unpleasant. Run the build in a container with explicit CPU,
+memory, and PID limits, and keep the Cargo cache on storage outside the
+internal disk when one is available.
 
 ## Where things live
 

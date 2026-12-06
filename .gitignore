@@ -14,8 +14,10 @@ Cargo.lock.orig
 # Paus runtime state
 .paus/
 
-# Local skill packs (not published to this repository)
+# Local skill packs and machine-specific agent notes (not published)
 .claude/skills/
+.claude/local-agent-notes.md
+.claude/settings.local.json
 
 # Test output
 .test-output/
