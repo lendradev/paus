@@ -17,6 +17,7 @@ Rules for AI agents working in this project. Read once at the start of a session
 
 - **Code + git live at the project root.** The git repo is at the root, not in a subfolder.
 - **Internal documents live in the project's documentation root, outside the git repo.** Plans go in `plans/`, documentation in `docs/`. Never put internal documents in the project root, and never put code in the documents folder.
+- **Resolve `<docs-root>` from the environment.** It is exposed as `AIMEM_DOCS_ROOT`. Do not hardcode an absolute path in this file: the documentation root differs per machine, and this file is committed to a public repository.
 - **Throughout this file, `plans/` and `docs/` mean folders inside the documentation root.** Other relative paths (e.g. `src/`, `cmd/`) mean paths at the project root. When an absolute path is needed, prefix it with the documentation root.
 - Commit only when the user asks, or when it has already been agreed in a plan. Commit messages must be clear (`feat:`, `fix:`, `docs:`, `chore:`).
 - Explicit approval required: push, force push, `reset --hard`, `rm -rf`, dropping or deleting data, replacing or deleting user files, adding large dependencies.
