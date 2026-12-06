@@ -5,8 +5,8 @@
 //! left, an agent panel on the right.
 
 use gpui::{
-    App, Application, Bounds, Context, Render, SharedString, Window, WindowBounds, WindowOptions,
-    div, prelude::*, px, rgb, size,
+    div, prelude::*, px, rgb, size, App, Application, Bounds, Context, Render, SharedString,
+    Window, WindowBounds, WindowOptions,
 };
 
 /// The root view of a Paus window.
@@ -46,12 +46,7 @@ impl Render for PausShell {
                             .flex_1()
                             .flex_col()
                             .p_4()
-                            .child(
-                                div()
-                                    .text_sm()
-                                    .text_color(rgb(0x858585))
-                                    .child("Editor"),
-                            ),
+                            .child(div().text_sm().text_color(rgb(0x858585)).child("Editor")),
                     )
                     .child(
                         // Agent panel
@@ -62,12 +57,7 @@ impl Render for PausShell {
                             .border_l_1()
                             .border_color(rgb(0x3c3c3c))
                             .p_3()
-                            .child(
-                                div()
-                                    .text_sm()
-                                    .text_color(rgb(0x858585))
-                                    .child("Agents"),
-                            ),
+                            .child(div().text_sm().text_color(rgb(0x858585)).child("Agents")),
                     ),
             )
     }
@@ -83,9 +73,11 @@ fn main() {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
                     ..Default::default()
                 },
-                |_, cx| cx.new(|_| PausShell {
-                    title: "Paus".into(),
-                }),
+                |_, cx| {
+                    cx.new(|_| PausShell {
+                        title: "Paus".into(),
+                    })
+                },
             )
             .expect("failed to open the Paus window");
 
