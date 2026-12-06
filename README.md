@@ -82,9 +82,17 @@ The CI workflow does the same on every push.
 
 ## Documentation
 
-Internal design docs, research, and architecture decision records live outside
-this repository, in the project's documentation root. The architectural
-decisions that affect this repository are summarized here:
+The design docs live in this repository, under [`docs/`](docs/):
+
+| Document | Contents |
+|---|---|
+| [Architecture](docs/architecture.md) | Crate structure, responsibility boundaries, the GPUI layer |
+| [Setup](docs/setup.md) | Build recipe, container setup, Linux system dependencies |
+| [Zed stack research](docs/research/2026-12-06-zed-stack.md) | Zed's tech stack and per-crate licensing |
+| [Orca research](docs/research/2026-12-06-orca-ade.md) | Orca's agent orchestration model and what is worth porting |
+| [ADR 0001](docs/adr/0001-license-and-reuse-boundary.md) | The license and the boundary on reuse from Zed |
+
+The decisions behind them, in short:
 
 | Decision | Summary |
 |---|---|
