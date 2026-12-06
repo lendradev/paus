@@ -1,0 +1,22 @@
+baseURL = "https://lendradev.github.io/paus/"
+locale = "en-us"
+title = "Paus"
+theme = []
+
+[params]
+description = "Paus is a text editor and an agentic development environment, written in Rust."
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "../docs"
+    target = "content/docs"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+    style = "github"

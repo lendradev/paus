@@ -29,3 +29,4 @@ Thumbs.db
 # Logs
 *.log
 .aimem/
+site/.hugo_build.lock

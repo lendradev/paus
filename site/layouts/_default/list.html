@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-head__title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-head__desc">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ .Content }}
+
+  {{- $pages := .RegularPagesRecursive.ByWeight -}}
+  {{- if $pages }}
+  <ul class="index-list">
+    {{- range $pages }}
+    <li class="index-list__row">
+      <a class="index-list__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- with .Description }}<p class="index-list__desc">{{ . }}</p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-note">This section has no pages yet.</p>
+  {{- end }}
+</div>
+{{ end }}

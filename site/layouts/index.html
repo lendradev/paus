@@ -1,0 +1,82 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <p class="hero__label">Text editor and agentic development environment</p>
+    <h1 class="hero__title">One window for the code and the agents changing it.</h1>
+    <p class="hero__lede">Paus is a native Rust editor that puts the buffer you are
+      reading next to the agent sessions editing your files. Every session gets its
+      own <code>git worktree</code>, so parallel agents stop overwriting each other.</p>
+    <p class="hero__actions">
+      <a class="btn" href="{{ "/docs/" | relURL }}">Read the architecture</a>
+      <a class="btn btn--quiet" href="https://github.com/lendradev/paus">View on GitHub</a>
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="mock" role="img" aria-label="Mockup of the Paus window: a Rust source file on the left, three agent sessions and a tool output log on the right.">
+      <div class="mock__pane mock__pane--code" aria-hidden="true">
+        <div class="mock__tabbar">
+          <span class="mock__tab mock__tab--active">session.rs</span>
+          <span class="mock__tab">workspace.rs</span>
+        </div>
+        <pre class="code"><code><span class="ln">12</span><span class="tok tok--kw">pub struct</span> <span class="tok tok--type">Session</span> {
+<span class="ln">13</span>    <span class="tok tok--kw">id</span>: <span class="tok tok--type">SessionId</span>,
+<span class="ln">14</span>    <span class="tok tok--kw">worktree</span>: <span class="tok tok--type">Worktree</span>,
+<span class="ln">15</span>    <span class="tok tok--kw">agent</span>: <span class="tok tok--type">AgentKind</span>,
+<span class="ln">16</span>}
+<span class="ln">17</span><span class="tok tok--kw">impl</span> <span class="tok tok--type">Session</span> {
+<span class="ln">18</span>    <span class="tok tok--kw">pub fn</span> <span class="tok tok--fn">worktree_path</span>(&amp;self) -&gt; &amp;<span class="tok tok--type">Path</span> {
+<span class="ln">19</span>        &amp;self.<span class="tok tok--fn">worktree</span>.<span class="tok tok--fn">path</span>
+<span class="ln">20</span>    }
+<span class="ln">21</span>}</code></pre>
+      </div>
+
+      <div class="mock__pane mock__pane--agent" aria-hidden="true">
+        <div class="mock__panelhead">
+          <span class="mock__paneltitle">Agent</span>
+          <span class="mock__count">3 sessions</span>
+        </div>
+        <ul class="sessions">
+          <li class="sessions__item">
+            <span class="sessions__marker" aria-hidden="true"></span>
+            <span class="sessions__name">feature/worktree-isolation</span>
+            <span class="badge badge--run">running</span>
+          </li>
+          <li class="sessions__item">
+            <span class="sessions__marker" aria-hidden="true"></span>
+            <span class="sessions__name">fix/rope-highlight</span>
+            <span class="badge">idle</span>
+          </li>
+          <li class="sessions__item">
+            <span class="sessions__marker" aria-hidden="true"></span>
+            <span class="sessions__name">chore/release-notes</span>
+            <span class="badge">idle</span>
+          </li>
+        </ul>
+        <div class="tool">
+          <p class="tool__call"><span class="tool__name">Edit</span> crates/paus-core/src/session.rs</p>
+          <p class="tool__line"><span class="tool__sign tool__sign--add">+</span> pub fn worktree_path(&amp;self) -&gt; &amp;Path</p>
+          <p class="tool__line"><span class="tool__sign tool__sign--del">-</span> pub fn path(&amp;self) -&gt; &amp;Path</p>
+          <p class="tool__call"><span class="tool__name">Bash</span> cargo test --workspace</p>
+          <p class="tool__line tool__line--dim">test result: ok. 12 passed; 0 failed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  {{ .Content }}
+</div>
+
+<section class="cta">
+  <div class="wrap cta__inner">
+    <p class="cta__text">The repository holds the code, the license, and the build instructions.</p>
+    <p class="cta__links">
+      <a class="btn btn--quiet" href="{{ "/docs/" | relURL }}">Read the architecture</a>
+      <a class="btn btn--quiet" href="https://github.com/lendradev/paus#building">Build from source</a>
+      <a class="btn btn--quiet" href="https://github.com/lendradev/paus">View on GitHub</a>
+    </p>
+  </div>
+</section>
+{{ end }}

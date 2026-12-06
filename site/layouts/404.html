@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-head__title">Page not found</h1>
+    <p class="page-head__desc">This address does not match a page on the site.</p>
+  </header>
+  <div class="cta">
+    <div class="cta__inner">
+      <p class="cta__text">The page may have moved, or the link that brought you here may be out of date.</p>
+      <p class="cta__links">
+        <a class="btn" href="{{ "/" | relURL }}">Back to the home page</a>
+        <a class="btn btn--quiet" href="{{ "/docs/" | relURL }}">Read the architecture</a>
+      </p>
+    </div>
+  </div>
+</div>
+{{ end }}
