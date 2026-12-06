@@ -1,0 +1,11 @@
+[package]
+name = "paus-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Agent orchestration for Paus: sessions, worktrees, and CLI agent processes."
+
+[dependencies]
+paus-core.workspace = true

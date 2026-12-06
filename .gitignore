@@ -1,0 +1,28 @@
+# Include what you mean, in the file that needs it.
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock.orig
+
+# Paus runtime state
+.paus/
+
+# Local skill packs (not published to this repository)
+.claude/skills/
+
+# Test output
+.test-output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

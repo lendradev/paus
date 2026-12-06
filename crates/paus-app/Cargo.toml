@@ -1,0 +1,16 @@
+[package]
+name = "paus-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Paus application shell: entry point and top-level wiring."
+
+[[bin]]
+name = "paus"
+path = "src/main.rs"
+
+[dependencies]
+paus-core.workspace = true
+paus-agent.workspace = true

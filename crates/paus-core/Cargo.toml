@@ -1,0 +1,10 @@
+[package]
+name = "paus-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core data model for Paus: text buffers, workspace, and project state."
+
+[dependencies]

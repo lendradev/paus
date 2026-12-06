@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/paus-core",
+    "crates/paus-agent",
+    "crates/paus-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/lendradev/paus"
+
+[workspace.dependencies]
+paus-core = { path = "crates/paus-core" }
+paus-agent = { path = "crates/paus-agent" }
+
+[profile.release]
+# Editor binaries stay small and start fast: optimise for size, keep debug info out.
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
