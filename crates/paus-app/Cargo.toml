@@ -12,3 +12,4 @@ name = "paus"
 path = "src/main.rs"
 
 [dependencies]
+gpui = "=0.2.2"

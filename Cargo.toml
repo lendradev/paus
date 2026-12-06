@@ -16,6 +16,13 @@ repository = "https://github.com/lendradev/paus"
 [workspace.dependencies]
 # Inter-crate dependencies are declared here as the crates start using them.
 
+# xattr 0.2.3 does not compile against libc 0.2.191, which removed the
+# ENOATTR constant for Linux. gpui 0.2.2 pulls in xattr through
+# zed-async-tar, and both are pinned, so the only fix is a local patch.
+# Upstream: https://github.com/zed-industries/zed/issues/67211
+[patch.crates-io]
+xattr = { path = "vendor/xattr" }
+
 [profile.release]
 # Editor binaries stay small and start fast: optimise for size, keep debug info out.
 opt-level = "s"
